@@ -1,0 +1,194 @@
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h5 class="mb-0 fw-semibold">
+      <i class="fas fa-user-plus me-2 text-primary"></i>
+      {{ isEditMode ? 'Modifier l\'employé' : 'Ajouter un employé' }}
+    </h5>
+  </div>
+
+  <div class="card-body">
+
+    <!-- Message d'erreur -->
+    <div *ngIf="messageErreur" class="alert alert-danger alert-dismissible fade show" role="alert">
+      <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+      <button type="button" class="btn-close" (click)="messageErreur = ''"></button>
+    </div>
+
+    <form (ngSubmit)="gestionFormEmploye()" #formEmploye="ngForm" novalidate>
+
+      <!-- Ligne 1 : Matricule + Statut -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">
+            Matricule <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="employe.matricule"
+            name="matricule"
+            placeholder="Ex: EMP-001"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Statut</label>
+          <select class="form-select" [(ngModel)]="employe.statut" name="statut">
+            <option value="ACTIF">Actif</option>
+            <option value="INACTIF">Inactif</option>
+            <option value="SUSPENDU">Suspendu</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Ligne 2 : Nom + Prénom -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">
+            Nom <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="employe.nom"
+            name="nom"
+            placeholder="Nom de famille"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">
+            Prénom <span class="text-danger">*</span>
+          </label>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="employe.prenom"
+            name="prenom"
+            placeholder="Prénom"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Ligne 3 : Email + Téléphone -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            [(ngModel)]="employe.email"
+            name="email"
+            placeholder="email@exemple.com"
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Téléphone</label>
+          <input
+            type="tel"
+            class="form-control"
+            [(ngModel)]="employe.telephone"
+            name="telephone"
+            placeholder="+228 xx xx xx xx"
+          />
+        </div>
+      </div>
+
+      <!-- Ligne 4 : Adresse -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Adresse</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="employe.adresse"
+          name="adresse"
+          placeholder="Adresse complète"
+        />
+      </div>
+
+      <!-- Ligne 5 : Poste + Date d'embauche -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">
+            Poste <span class="text-danger">*</span>
+          </label>
+
+          <!-- Spinner pendant le chargement des postes -->
+          <div *ngIf="loading" class="d-flex align-items-center gap-2 text-muted">
+            <div class="spinner-border spinner-border-sm"></div>
+            <small>Chargement des postes...</small>
+          </div>
+
+          <select
+            *ngIf="!loading"
+            class="form-select"
+            [(ngModel)]="employe.posteId"
+            name="posteId"
+            required
+          >
+            <option [value]="0" disabled>-- Sélectionner un poste --</option>
+            <option *ngFor="let poste of postes" [value]="poste.id">
+              {{ poste.libelle }}
+            </option>
+          </select>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Date d'embauche</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="employe.dateEmbauche"
+            name="dateEmbauche"
+          />
+        </div>
+      </div>
+
+      <!-- Ligne 6 : Salaire -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Salaire (FCFA)</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="fas fa-money-bill-wave"></i>
+          </span>
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="employe.salaire"
+            name="salaire"
+            placeholder="0"
+            min="0"
+          />
+          <span class="input-group-text">FCFA</span>
+        </div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="d-flex gap-2 justify-content-end">
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="annuler()"
+          [disabled]="isSubmit"
+        >
+          <i class="fas fa-times me-1"></i>Annuler
+        </button>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="isSubmit"
+        >
+          <span *ngIf="isSubmit" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!isSubmit" class="fas fa-save me-1"></i>
+          {{ isEditMode ? 'Mettre à jour' : 'Enregistrer' }}
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

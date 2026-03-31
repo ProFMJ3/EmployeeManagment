@@ -1,0 +1,27 @@
+<div class="container-fluid py-3">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-0">
+        <i class="fas fa-money-bill-wave me-2 text-primary"></i>Gestion des Salaires
+      </h3>
+      <small class="text-muted">Gérer les salaires des employés</small>
+    </div>
+    <button *ngIf="!showForm" class="btn btn-primary" (click)="afficherAjout()">
+      <i class="fas fa-plus me-1"></i> Nouveau Salaire
+    </button>
+    <button *ngIf="showForm" class="btn btn-outline-secondary" (click)="afficherListe()">
+      <i class="fas fa-arrow-left me-1"></i> Retour à la liste
+    </button>
+  </div>
+
+  <div *ngIf="showForm">
+    <app-form-salaire
+      (salaireAjoute)="onSalaireAjoute($event)"
+      (salaireModifie)="onSalaireModifie($event)"
+    ></app-form-salaire>
+  </div>
+
+  <div *ngIf="!showForm">
+    <app-liste-salaire [salaires]="salaires"></app-liste-salaire>
+  </div>
+</div>

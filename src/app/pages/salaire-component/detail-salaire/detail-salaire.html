@@ -1,0 +1,144 @@
+<!-- Spinner -->
+<div *ngIf="loading" class="text-center py-5">
+  <div class="spinner-border text-primary" role="status"></div>
+  <p class="text-muted mt-2">Chargement...</p>
+</div>
+
+<!-- Erreur -->
+<div *ngIf="messageErreur" class="alert alert-danger">
+  <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+</div>
+
+<!-- Détail salaire -->
+<div *ngIf="!loading && salaire" class="container-fluid py-2">
+
+  <!-- Barre d'actions -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <button class="btn btn-outline-secondary btn-sm" (click)="retourListe()">
+      <i class="fas fa-arrow-left me-1"></i> Retour
+    </button>
+    <div class="d-flex gap-2">
+      <button class="btn btn-warning btn-sm" (click)="modifier()">
+        <i class="fas fa-edit me-1"></i> Modifier
+      </button>
+      <button class="btn btn-danger btn-sm" (click)="demanderSuppression()">
+        <i class="fas fa-trash me-1"></i> Supprimer
+      </button>
+    </div>
+  </div>
+
+  <!-- Carte en-tête -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex align-items-center gap-4">
+        <div
+          class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0"
+          style="width: 72px; height: 72px; font-size: 26px; font-weight: 700;"
+        >
+          {{ salaire.employee.prenom.charAt(0) | uppercase }}{{ salaire.employee.nom.charAt(0) | uppercase }}
+        </div>
+        <div>
+          <h4 class="mb-1 fw-bold">{{ salaire.employee.prenom }} {{ salaire.employee.nom }}</h4>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="badge bg-secondary">{{ salaire.employee.matricule }}</span>
+            <span class="badge bg-primary">{{ salaire.mois }} {{ salaire.annee }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Informations détaillées -->
+  <div class="row g-4">
+
+    <!-- Infos paiement -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header fw-semibold">
+          <i class="fas fa-money-bill-wave me-2 text-primary"></i>Détails du paiement
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-5 text-muted">Mois</dt>
+            <dd class="col-sm-7">{{ salaire.mois || '—' }}</dd>
+
+            <dt class="col-sm-5 text-muted">Année</dt>
+            <dd class="col-sm-7">{{ salaire.annee || '—' }}</dd>
+
+            <dt class="col-sm-5 text-muted">Montant</dt>
+            <dd class="col-sm-7">
+              <strong class="text-success">{{ salaire.montant | number }} FCFA</strong>
+            </dd>
+
+            <dt class="col-sm-5 text-muted">Date de paiement</dt>
+            <dd class="col-sm-7">{{ salaire.datePaiement || '—' }}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infos employé -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header fw-semibold">
+          <i class="fas fa-user me-2 text-primary"></i>Employé concerné
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-5 text-muted">Nom complet</dt>
+            <dd class="col-sm-7">{{ salaire.employee.prenom }} {{ salaire.employee.nom }}</dd>
+
+            <dt class="col-sm-5 text-muted">Matricule</dt>
+            <dd class="col-sm-7">
+              <span class="badge bg-secondary">{{ salaire.employee.matricule || '—' }}</span>
+            </dd>
+
+            <dt class="col-sm-5 text-muted">Email</dt>
+            <dd class="col-sm-7">
+              <a href="mailto:{{ salaire.employee.email }}">{{ salaire.employee.email || '—' }}</a>
+            </dd>
+
+            <dt class="col-sm-5 text-muted">Téléphone</dt>
+            <dd class="col-sm-7">{{ salaire.employee.telephone || '—' }}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal confirmation suppression -->
+<div
+  *ngIf="confirmerSupp"
+  class="modal fade show d-block"
+  style="background: rgba(0,0,0,0.5);"
+  tabindex="-1"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger">
+          <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression
+        </h5>
+        <button class="btn-close" (click)="annulerSuppression()"></button>
+      </div>
+      <div class="modal-body">
+        <p>Voulez-vous vraiment supprimer le salaire de :</p>
+        <p class="fw-bold">
+          {{ salaire?.employee?.prenom }} {{ salaire?.employee?.nom }}
+          <span class="text-muted fw-normal">— {{ salaire?.mois }} {{ salaire?.annee }}</span>
+        </p>
+        <p class="text-danger small">
+          <i class="fas fa-info-circle me-1"></i>Cette action est irréversible.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="annulerSuppression()">Annuler</button>
+        <button class="btn btn-danger" (click)="delete()">
+          <i class="fas fa-trash me-1"></i>Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h5 class="mb-0 fw-semibold">
+      <i class="fas fa-edit me-2 text-primary"></i>Modifier le département
+    </h5>
+  </div>
+
+  <div class="card-body">
+    <div *ngIf="messageErreur" class="alert alert-danger alert-dismissible fade show">
+      <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+      <button class="btn-close" (click)="messageErreur = ''"></button>
+    </div>
+
+    <form (ngSubmit)="updateDepartement()" #formDep="ngForm" novalidate>
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Nom <span class="text-danger">*</span></label>
+          <input
+            type="text"
+            class="form-control"
+            placeholder="Nom du département"
+            name="nom"
+            [(ngModel)]="departementData.nom"
+            required
+          />
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Description</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            placeholder="Description du département"
+            name="description"
+            [(ngModel)]="departementData.description"
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 justify-content-end">
+        <button type="button" class="btn btn-outline-secondary" routerLink="/departement">
+          <i class="fas fa-times me-1"></i>Annuler
+        </button>
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-save me-1"></i>Enregistrer les modifications
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

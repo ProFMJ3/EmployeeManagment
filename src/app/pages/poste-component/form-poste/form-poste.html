@@ -1,0 +1,314 @@
+<style>
+  .form-poste-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,.06);
+  }
+
+  .form-poste-header {
+    padding: 1.4rem 1.8rem 1.2rem;
+    border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+  }
+
+  .form-poste-header-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #eef1ff 0%, #f3eeff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #4f6ef7;
+    flex-shrink: 0;
+  }
+
+  .form-poste-header h5 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1d2e;
+  }
+
+  .form-poste-header small {
+    color: #9ca3af;
+    font-size: .78rem;
+  }
+
+  .form-poste-body {
+    padding: 1.8rem;
+  }
+
+  .field-group {
+    margin-bottom: 1.4rem;
+  }
+
+  .field-label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #374151;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: .45rem;
+  }
+
+  .field-label .required {
+    color: #ef4444;
+    margin-left: 2px;
+  }
+
+  .field-input {
+    width: 100%;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    padding: .55rem .9rem;
+    font-size: .88rem;
+    color: #1a1d2e;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    background: #fafafa;
+    font-family: inherit;
+  }
+
+  .field-input:focus {
+    border-color: #4f6ef7;
+    box-shadow: 0 0 0 3px rgba(79,110,247,.1);
+    background: #fff;
+  }
+
+  .field-input.is-error {
+    border-color: #ef4444;
+  }
+
+  textarea.field-input {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  select.field-input {
+    cursor: pointer;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 640px) {
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  .form-poste-footer {
+    padding: 1.2rem 1.8rem;
+    border-top: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+    background: #fafafa;
+  }
+
+  .btn-cancel {
+    padding: .5rem 1.2rem;
+    border-radius: 10px;
+    border: 1.5px solid #e5e7eb;
+    background: #fff;
+    font-size: .85rem;
+    font-weight: 500;
+    color: #6b7280;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    transition: all .15s;
+  }
+
+  .btn-cancel:hover {
+    border-color: #9ca3af;
+    color: #374151;
+  }
+
+  .btn-submit {
+    padding: .5rem 1.5rem;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #4f6ef7 0%, #7c5cf7 100%);
+    font-size: .85rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    transition: opacity .15s, transform .1s;
+    box-shadow: 0 2px 10px rgba(79,110,247,.3);
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    opacity: .92;
+    transform: translateY(-1px);
+  }
+
+  .btn-submit:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+  }
+
+  .alert-field {
+    background: #fff1f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: .65rem 1rem;
+    font-size: .83rem;
+    color: #991b1b;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .spinner-sm {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-select {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    color: #9ca3af;
+    font-size: .83rem;
+    padding: .55rem .9rem;
+    border: 1.5px dashed #e5e7eb;
+    border-radius: 10px;
+    background: #fafafa;
+  }
+
+  .loading-select .spin-sm {
+    width: 14px;
+    height: 14px;
+    border: 2px solid #e5e7eb;
+    border-top-color: #4f6ef7;
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    flex-shrink: 0;
+  }
+</style>
+
+<div class="form-poste-card">
+
+  <!-- Header -->
+  <div class="form-poste-header">
+    <div class="form-poste-header-icon">
+      <i class="fas fa-briefcase"></i>
+    </div>
+    <div>
+      <h5>{{ isEditMode ? 'Modifier le poste' : 'Nouveau poste' }}</h5>
+      <small>{{ isEditMode ? 'Mettez à jour les informations du poste' : 'Renseignez les informations du nouveau poste' }}</small>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="form-poste-body">
+
+    <!-- Erreur -->
+    <div *ngIf="messageErreur" class="alert-field">
+      <i class="fas fa-exclamation-circle"></i>
+      {{ messageErreur }}
+      <button
+        type="button"
+        style="margin-left:auto;background:none;border:none;cursor:pointer;color:#991b1b;font-size:1rem;line-height:1;"
+        (click)="messageErreur = ''"
+      >&times;</button>
+    </div>
+
+    <form (ngSubmit)="gestionFormposte()" #formPoste="ngForm" novalidate>
+
+      <!-- Ligne 1 : Libellé + Département -->
+      <div class="form-row">
+
+        <div class="field-group">
+          <label class="field-label">
+            Libellé <span class="required">*</span>
+          </label>
+          <input
+            type="text"
+            class="field-input"
+            placeholder="Ex : Développeur Backend"
+            name="libelle"
+            [(ngModel)]="poste.libelle"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">
+            Département <span class="required">*</span>
+          </label>
+
+          <div *ngIf="loading" class="loading-select">
+            <div class="spin-sm"></div>
+            Chargement des départements...
+          </div>
+
+          <select
+            *ngIf="!loading"
+            class="field-input"
+            name="departementId"
+            [(ngModel)]="poste.departementId"
+            required
+          >
+            <option [value]="0" disabled>-- Sélectionner un département --</option>
+            <option *ngFor="let dep of departements" [value]="dep.id">
+              {{ dep.nom }}
+            </option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Description pleine largeur -->
+      <div class="field-group">
+        <label class="field-label">Description</label>
+        <textarea
+          class="field-input"
+          placeholder="Décrivez les missions et responsabilités du poste..."
+          name="description"
+          [(ngModel)]="poste.description"
+          rows="4"
+        ></textarea>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <div class="form-poste-footer">
+    <button type="button" class="btn-cancel" (click)="annuler()">
+      <i class="fas fa-times" style="font-size:.75rem;"></i> Annuler
+    </button>
+    <button
+      type="button"
+      class="btn-submit"
+      [disabled]="isSubmit"
+      (click)="gestionFormposte()"
+    >
+      <div *ngIf="isSubmit" class="spinner-sm"></div>
+      <i *ngIf="!isSubmit" class="fas fa-save" style="font-size:.78rem;"></i>
+      {{ isEditMode ? 'Mettre à jour' : 'Enregistrer le poste' }}
+    </button>
+  </div>
+
+</div>

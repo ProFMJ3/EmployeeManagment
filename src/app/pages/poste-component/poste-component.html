@@ -1,0 +1,32 @@
+
+@if(showListePoste){
+  <div class="d-flex justifiy-content-end mb-4" >
+
+    <button class="btn btn-primary" (click)="afficherAjout()" >Nouveau Poste</button>
+
+
+  </div>
+
+
+  <div class="card p-2" >
+
+    <app-liste-poste [postes]="postes" ></app-liste-poste>
+
+
+  </div>
+} @else{
+
+  <div class="d-flex justify-content-start mb-4" >
+
+    <button class="btn btn-primary" (click)="afficherListe()" >Liste des Postes</button>
+
+
+  </div>
+
+  <div class="card p-2" >
+
+    <app-form-poste (posteSoumit)="onPosteAjoute($event)" ></app-form-poste>
+
+
+  </div>
+}

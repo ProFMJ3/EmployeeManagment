@@ -1,0 +1,78 @@
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h5 class="mb-0 fw-semibold">
+      <i class="fas fa-money-bill-wave me-2 text-primary"></i>
+      {{ isEditMode ? 'Modifier le salaire' : 'Ajouter un salaire' }}
+    </h5>
+  </div>
+
+  <div class="card-body">
+    <div *ngIf="messageErreur" class="alert alert-danger alert-dismissible fade show">
+      <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+      <button class="btn-close" (click)="messageErreur = ''"></button>
+    </div>
+
+    <form (ngSubmit)="gestionFormSalaire()" #formSalaire="ngForm" novalidate>
+
+      <!-- Employé -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Employé <span class="text-danger">*</span></label>
+        <div *ngIf="loading" class="d-flex align-items-center gap-2 text-muted">
+          <div class="spinner-border spinner-border-sm"></div>
+          <small>Chargement des employés...</small>
+        </div>
+        <select *ngIf="!loading" class="form-select" [(ngModel)]="salaire.employeeId" name="employeeId" required>
+          <option [value]="0" disabled>-- Sélectionner un employé --</option>
+          <option *ngFor="let emp of employes" [value]="emp.id">
+            {{ emp.prenom }} {{ emp.nom }} — {{ emp.matricule }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Mois + Année -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Mois <span class="text-danger">*</span></label>
+          <select class="form-select" [(ngModel)]="salaire.mois" name="mois" required>
+            <option value="" disabled>-- Sélectionner un mois --</option>
+            <option *ngFor="let m of mois" [value]="m">{{ m }}</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Année <span class="text-danger">*</span></label>
+          <input type="number" class="form-control" [(ngModel)]="salaire.annee"
+            name="annee" placeholder="2025" min="2000" max="2100" required />
+        </div>
+      </div>
+
+      <!-- Montant + Date de paiement -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Montant (FCFA) <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="fas fa-money-bill-wave"></i></span>
+            <input type="number" class="form-control" [(ngModel)]="salaire.montant"
+              name="montant" placeholder="0" min="0" required />
+            <span class="input-group-text">FCFA</span>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Date de paiement</label>
+          <input type="date" class="form-control" [(ngModel)]="salaire.datePaiement" name="datePaiement" />
+        </div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="d-flex gap-2 justify-content-end">
+        <button type="button" class="btn btn-outline-secondary" (click)="annuler()" [disabled]="isSubmit">
+          <i class="fas fa-times me-1"></i>Annuler
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmit">
+          <span *ngIf="isSubmit" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!isSubmit" class="fas fa-save me-1"></i>
+          {{ isEditMode ? 'Mettre à jour' : 'Enregistrer' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

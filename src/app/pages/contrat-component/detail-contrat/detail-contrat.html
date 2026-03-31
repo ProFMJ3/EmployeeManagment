@@ -1,0 +1,155 @@
+<!-- Spinner -->
+<div *ngIf="loading" class="text-center py-5">
+  <div class="spinner-border text-primary" role="status"></div>
+  <p class="text-muted mt-2">Chargement...</p>
+</div>
+
+<!-- Erreur -->
+<div *ngIf="messageErreur" class="alert alert-danger">
+  <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+</div>
+
+<!-- Détail contrat -->
+<div *ngIf="!loading && contrat" class="container-fluid py-2">
+
+  <!-- Barre d'actions -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <button class="btn btn-outline-secondary btn-sm" (click)="retourListe()">
+      <i class="fas fa-arrow-left me-1"></i> Retour
+    </button>
+    <div class="d-flex gap-2">
+      <button class="btn btn-warning btn-sm" (click)="modifier()">
+        <i class="fas fa-edit me-1"></i> Modifier
+      </button>
+      <button class="btn btn-danger btn-sm" (click)="demanderSuppression()">
+        <i class="fas fa-trash me-1"></i> Supprimer
+      </button>
+    </div>
+  </div>
+
+  <!-- Carte en-tête -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex align-items-center gap-3">
+        <div
+          class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0"
+          style="width: 56px; height: 56px; font-size: 20px;"
+        >
+          <i class="fas fa-file-contract"></i>
+        </div>
+        <div>
+          <h5 class="mb-1 fw-bold">
+            Contrat {{ contrat.typeContrat }}
+            <span
+              class="badge ms-2"
+              [ngClass]="{
+                'bg-primary':   contrat.typeContrat === 'CDI',
+                'bg-info text-dark': contrat.typeContrat === 'CDD',
+                'bg-warning text-dark': contrat.typeContrat === 'STAGE',
+                'bg-secondary': !['CDI','CDD','STAGE'].includes(contrat.typeContrat || '')
+              }"
+            >
+              {{ contrat.typeContrat }}
+            </span>
+          </h5>
+          <p class="mb-0 text-muted">
+            {{ contrat.employee.prenom }} {{ contrat.employee.nom }}
+            <span class="badge bg-secondary ms-1">{{ contrat.employee.matricule }}</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Détails -->
+  <div class="row g-4">
+
+    <!-- Infos contrat -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header fw-semibold">
+          <i class="fas fa-calendar-alt me-2 text-primary"></i>Durée du contrat
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-5 text-muted">Date de début</dt>
+            <dd class="col-sm-7">{{ contrat.dateDebut || '—' }}</dd>
+
+            <dt class="col-sm-5 text-muted">Date de fin</dt>
+            <dd class="col-sm-7">
+              <span [ngClass]="{'text-danger fw-semibold': estExpire(contrat.dateFin)}">
+                {{ contrat.dateFin || 'Indéterminée' }}
+              </span>
+              <span *ngIf="estExpire(contrat.dateFin)" class="badge bg-danger ms-2">Expiré</span>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infos financières -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header fw-semibold">
+          <i class="fas fa-money-bill-wave me-2 text-primary"></i>Informations financières
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-5 text-muted">Salaire mensuel</dt>
+            <dd class="col-sm-7">
+              <strong>{{ contrat.salaireMensuel | number }} FCFA</strong>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Commentaires -->
+    <div class="col-12" *ngIf="contrat.commentaires">
+      <div class="card shadow-sm">
+        <div class="card-header fw-semibold">
+          <i class="fas fa-comment-alt me-2 text-primary"></i>Commentaires
+        </div>
+        <div class="card-body">
+          <p class="mb-0">{{ contrat.commentaires }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal suppression -->
+<div
+  *ngIf="confirmerSupp"
+  class="modal fade show d-block"
+  style="background: rgba(0,0,0,0.5);"
+  tabindex="-1"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger">
+          <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression
+        </h5>
+        <button class="btn-close" (click)="annulerSuppression()"></button>
+      </div>
+      <div class="modal-body">
+        <p>Voulez-vous vraiment supprimer ce contrat ?</p>
+        <p class="fw-bold">
+          {{ contrat?.typeContrat }} —
+          {{ contrat?.employee?.prenom }} {{ contrat?.employee?.nom }}
+        </p>
+        <p class="text-danger small">
+          <i class="fas fa-info-circle me-1"></i>Cette action est irréversible.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="annulerSuppression()">Annuler</button>
+        <button class="btn btn-danger" (click)="delete()">
+          <i class="fas fa-trash me-1"></i>Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

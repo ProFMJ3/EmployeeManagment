@@ -1,0 +1,102 @@
+<!-- Erreur -->
+<div *ngIf="messageErreur" class="alert alert-danger alert-dismissible fade show">
+  <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+  <button class="btn-close" (click)="messageErreur = ''"></button>
+</div>
+
+<!-- Spinner -->
+<div *ngIf="loading" class="text-center py-5">
+  <div class="spinner-border text-primary" role="status"></div>
+  <p class="text-muted mt-2">Chargement des contrats...</p>
+</div>
+
+<!-- Tableau -->
+<div *ngIf="!loading" class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">
+      <i class="fas fa-list me-1"></i> Liste des contrats
+      <span class="badge bg-primary ms-2">{{ contrats.length }}</span>
+    </span>
+  </div>
+
+  <div class="card-body p-0">
+    <div *ngIf="contrats.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Employé</th>
+            <th>Type</th>
+            <th>Date début</th>
+            <th>Date fin</th>
+            <th>Salaire mensuel</th>
+            <th>Commentaires</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let contrat of contrats; let i = index">
+            <td class="text-muted small">{{ i + 1 }}</td>
+
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="text-white rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0"
+                  style="width:36px;height:36px;font-size:13px;font-weight:600;">
+                  {{ contrat.employee.prenom.charAt(0) | uppercase }}{{ contrat.employee.nom.charAt(0) | uppercase }}
+                </div>
+                <div>
+                  <div class="fw-semibold">{{ contrat.employee.prenom }} {{ contrat.employee.nom }}</div>
+                  <small class="text-muted">{{ contrat.employee.matricule }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span class="badge"
+                [ngClass]="{
+                  'bg-success':            contrat.typeContrat === 'CDI',
+                  'bg-info text-dark':     contrat.typeContrat === 'CDD',
+                  'bg-warning text-dark':  contrat.typeContrat === 'STAGE',
+                  'bg-secondary':          contrat.typeContrat === 'INTERIM',
+                  'bg-primary':            contrat.typeContrat === 'APPRENTISSAGE'
+                }"
+              >{{ contrat.typeContrat }}</span>
+            </td>
+
+            <td>{{ contrat.dateDebut | date:'dd/MM/yyyy' }}</td>
+            <td>{{ contrat.dateFin ? (contrat.dateFin | date:'dd/MM/yyyy') : '—' }}</td>
+
+            <td><strong>{{ contrat.salaireMensuel | number }} FCFA</strong></td>
+
+            <td class="text-muted small" style="max-width:180px;">
+              <span *ngIf="contrat.commentaires"
+                class="d-inline-block text-truncate"
+                style="max-width:160px;"
+                [title]="contrat.commentaires">
+                {{ contrat.commentaires }}
+              </span>
+              <span *ngIf="!contrat.commentaires">—</span>
+            </td>
+
+            <td class="text-center">
+              <div class="btn-group btn-group-sm">
+                <a class="btn btn-outline-info" routerLink="/contrat/{{ contrat.id }}" title="Voir le détail">
+                  <i class="fas fa-eye"></i>
+                </a>
+                <a class="btn btn-outline-warning" routerLink="/contrat/edit/{{ contrat.id }}" title="Modifier">
+                  <i class="fas fa-edit"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="contrats.length === 0" class="text-center py-5">
+      <i class="fas fa-file-contract fa-3x text-muted mb-3"></i>
+      <p class="text-muted mb-0">Aucun contrat trouvé.</p>
+      <small class="text-muted">Commencez par ajouter un contrat.</small>
+    </div>
+  </div>
+</div>

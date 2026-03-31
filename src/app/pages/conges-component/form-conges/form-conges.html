@@ -1,0 +1,73 @@
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h5 class="mb-0 fw-semibold">
+      <i class="fas fa-calendar-days me-2 text-primary"></i>
+      {{ isEditMode ? 'Modifier le congé' : 'Déclarer un congé' }}
+    </h5>
+  </div>
+
+  <div class="card-body">
+    <div *ngIf="messageErreur" class="alert alert-danger alert-dismissible fade show">
+      <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+      <button class="btn-close" (click)="messageErreur = ''"></button>
+    </div>
+
+    <form (ngSubmit)="gestionFormConge()" #formConge="ngForm" novalidate>
+
+      <!-- Employé -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Employé <span class="text-danger">*</span></label>
+        <div *ngIf="loading" class="d-flex align-items-center gap-2 text-muted">
+          <div class="spinner-border spinner-border-sm"></div>
+          <small>Chargement...</small>
+        </div>
+        <select *ngIf="!loading" class="form-select" [(ngModel)]="conge.employeeId" name="employeeId" required>
+          <option [value]="0" disabled>-- Sélectionner un employé --</option>
+          <option *ngFor="let emp of employes" [value]="emp.id">
+            {{ emp.prenom }} {{ emp.nom }} — {{ emp.matricule }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Type + Statut -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Type de congé <span class="text-danger">*</span></label>
+          <select class="form-select" [(ngModel)]="conge.type" name="type" required>
+            <option *ngFor="let t of typesConge" [value]="t.value">{{ t.label }}</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Statut</label>
+          <select class="form-select" [(ngModel)]="conge.statut" name="statut">
+            <option *ngFor="let s of statuts" [value]="s.value">{{ s.label }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Dates -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Date de début <span class="text-danger">*</span></label>
+          <input type="date" class="form-control" [(ngModel)]="conge.dateDebut" name="dateDebut" required />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Date de fin <span class="text-danger">*</span></label>
+          <input type="date" class="form-control" [(ngModel)]="conge.dateFin" name="dateFin" required />
+        </div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="d-flex gap-2 justify-content-end">
+        <button type="button" class="btn btn-outline-secondary" (click)="annuler()" [disabled]="isSubmit">
+          <i class="fas fa-times me-1"></i>Annuler
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="isSubmit">
+          <span *ngIf="isSubmit" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!isSubmit" class="fas fa-save me-1"></i>
+          {{ isEditMode ? 'Mettre à jour' : 'Enregistrer' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

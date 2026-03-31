@@ -1,0 +1,134 @@
+<!-- Erreur -->
+<div *ngIf="messageErreur" class="alert alert-danger alert-dismissible fade show">
+  <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+  <button class="btn-close" (click)="messageErreur = ''"></button>
+</div>
+
+<!-- Spinner -->
+<div *ngIf="loading" class="text-center py-5">
+  <div class="spinner-border text-primary" role="status"></div>
+  <p class="text-muted mt-2">Chargement des présences...</p>
+</div>
+
+<!-- Tableau -->
+<div *ngIf="!loading" class="card shadow-sm">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span class="fw-semibold">
+      <i class="fas fa-list me-1"></i> Liste des présences
+      <span class="badge bg-secondary ms-2">{{ presences.length }}</span>
+    </span>
+  </div>
+
+  <div class="card-body p-0">
+    <div *ngIf="presences.length > 0" class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>#</th>
+            <th>Employé</th>
+            <th>Date</th>
+            <th>Heure arrivée</th>
+            <th>Heure départ</th>
+            <th>Heures travaillées</th>
+            <th>Statut</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let presence of presences; let i = index">
+            <td class="text-muted small">{{ i + 1 }}</td>
+
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <div class="text-white rounded-circle bg-secondary bg-opacity-25 text-dark d-flex align-items-center justify-content-center flex-shrink-0"
+                  style="width:36px;height:36px;font-size:13px;font-weight:600;">
+                  {{ presence.employee.prenom.charAt(0) | uppercase }}{{ presence.employee.nom.charAt(0) | uppercase }}
+                </div>
+                <div>
+                  <div class="fw-semibold">{{ presence.employee.prenom }} {{ presence.employee.nom }}</div>
+                  <small class="text-muted">{{ presence.employee.matricule }}</small>
+                </div>
+              </div>
+            </td>
+
+            <td class="text-muted small">{{ presence.date }}</td>
+
+            <td>
+              <span *ngIf="presence.heureArrivee; else dash" class="small">
+                {{ presence.heureArrivee }}
+              </span>
+            </td>
+
+            <td>
+              <span *ngIf="presence.heureDepart; else dash" class="small">
+                {{ presence.heureDepart }}
+              </span>
+            </td>
+
+            <td class="text-muted small">
+              <span *ngIf="presence.heureArrivee && presence.heureDepart; else dash">
+                {{ calculerHeures(presence.heureArrivee!, presence.heureDepart!) }}
+              </span>
+            </td>
+
+            <td>
+              <span class="badge" [ngClass]="badgeClass(presence.statut)">
+                {{ statutLabels[presence.statut] }}
+              </span>
+            </td>
+
+            <td class="text-center">
+              <div class="btn-group btn-group-sm">
+                <button class="btn btn-outline-secondary" title="Voir le détail" (click)="voirDetail(presence.id!)">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-outline-secondary" title="Modifier" (click)="modifier(presence.id!)">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="btn btn-outline-danger" title="Supprimer" (click)="confirmerSuppression(presence)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #dash><span class="text-muted">—</span></ng-template>
+    </div>
+
+    <div *ngIf="presences.length === 0" class="text-center py-5">
+      <i class="fas fa-clock fa-3x text-muted mb-3"></i>
+      <p class="text-muted mb-0">Aucune présence enregistrée.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Modal suppression -->
+<div *ngIf="presenceASupprimer" class="modal fade show d-block" style="background:rgba(0,0,0,0.5);" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger">
+          <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression
+        </h5>
+        <button class="btn-close" (click)="annulerSuppression()"></button>
+      </div>
+      <div class="modal-body">
+        <p>Supprimer la présence de :</p>
+        <p class="fw-bold">{{ presenceASupprimer.employee.prenom }} {{ presenceASupprimer.employee.nom }}</p>
+        <p class="text-muted small">
+          <i class="fas fa-calendar me-1"></i>Le {{ presenceASupprimer.date }}
+        </p>
+        <p class="text-danger small">
+          <i class="fas fa-info-circle me-1"></i>Cette action est irréversible.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="annulerSuppression()">Annuler</button>
+        <button class="btn btn-danger" (click)="supprimerPresence()">
+          <i class="fas fa-trash me-1"></i>Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

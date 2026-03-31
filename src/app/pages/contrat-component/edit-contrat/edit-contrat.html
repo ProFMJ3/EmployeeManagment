@@ -1,0 +1,140 @@
+<div class="card shadow-sm">
+  <div class="card-header">
+    <h5 class="mb-0 fw-semibold">
+      <i class="fas fa-edit me-2 text-warning"></i>
+      Modifier le contrat
+    </h5>
+  </div>
+
+  <div class="card-body">
+
+    <!-- Spinner chargement initial du contrat -->
+    <div *ngIf="loadingContrat" class="text-center py-4">
+      <div class="spinner-border text-primary" role="status"></div>
+      <p class="text-muted mt-2">Chargement du contrat...</p>
+    </div>
+
+    <!-- Erreur -->
+    <div *ngIf="messageErreur" class="alert alert-danger alert-dismissible fade show">
+      <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+      <button type="button" class="btn-close" (click)="messageErreur = ''"></button>
+    </div>
+
+    <!-- Formulaire (affiché une fois le contrat chargé) -->
+    <form
+      *ngIf="!loadingContrat"
+      (ngSubmit)="gestionFormContrat()"
+      #formEditContrat="ngForm"
+      novalidate
+    >
+
+      <!-- Employé -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          Employé <span class="text-danger">*</span>
+        </label>
+        <div *ngIf="loadingEmployes" class="d-flex align-items-center gap-2 text-muted">
+          <div class="spinner-border spinner-border-sm"></div>
+          <small>Chargement des employés...</small>
+        </div>
+        <select
+          *ngIf="!loadingEmployes"
+          class="form-select"
+          [(ngModel)]="contrat.employeeId"
+          name="employeeId"
+          required
+        >
+          <option [value]="0" disabled>-- Sélectionner un employé --</option>
+          <option *ngFor="let emp of employees" [value]="emp.id">
+            {{ emp.prenom }} {{ emp.nom }} — {{ emp.matricule }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Type de contrat -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          Type de contrat <span class="text-danger">*</span>
+        </label>
+        <select class="form-select" [(ngModel)]="contrat.typeContrat" name="typeContrat" required>
+          <option value="" disabled>-- Sélectionner un type --</option>
+          <option value="CDI">CDI</option>
+          <option value="CDD">CDD</option>
+          <option value="STAGE">Stage</option>
+          <option value="FREELANCE">Freelance</option>
+          <option value="INTERIM">Intérim</option>
+        </select>
+      </div>
+
+      <!-- Dates -->
+      <div class="row g-3 mb-3">
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">
+            Date de début <span class="text-danger">*</span>
+          </label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="contrat.dateDebut"
+            name="dateDebut"
+            required
+          />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">
+            Date de fin <span class="text-danger">*</span>
+          </label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="contrat.dateFin"
+            name="dateFin"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- Salaire mensuel -->
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Salaire mensuel</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="fas fa-money-bill-wave"></i></span>
+          <input
+            type="number"
+            class="form-control"
+            [(ngModel)]="contrat.salaireMensuel"
+            name="salaireMensuel"
+            placeholder="0"
+            min="0"
+          />
+          <span class="input-group-text">FCFA</span>
+        </div>
+      </div>
+
+      <!-- Commentaires -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Commentaires</label>
+        <textarea
+          class="form-control"
+          [(ngModel)]="contrat.commentaires"
+          name="commentaires"
+          rows="3"
+          placeholder="Remarques ou informations complémentaires..."
+        ></textarea>
+      </div>
+
+      <!-- Boutons -->
+      <div class="d-flex gap-2 justify-content-end">
+        <button type="button" class="btn btn-outline-secondary" (click)="annuler()" [disabled]="isSubmit">
+          <i class="fas fa-times me-1"></i>Annuler
+        </button>
+        <button type="submit" class="btn btn-warning text-white" [disabled]="isSubmit">
+          <span *ngIf="isSubmit" class="spinner-border spinner-border-sm me-2"></span>
+          <i *ngIf="!isSubmit" class="fas fa-save me-1"></i>
+          Mettre à jour
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

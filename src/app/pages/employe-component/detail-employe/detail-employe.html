@@ -1,0 +1,141 @@
+<!-- Spinner -->
+<div *ngIf="loading" class="text-center py-5">
+  <div class="spinner-border text-primary" role="status"></div>
+  <p class="text-muted mt-2">Chargement...</p>
+</div>
+
+<!-- Erreur -->
+<div *ngIf="messageErreur" class="alert alert-danger">
+  <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+</div>
+
+<!-- Détail employé -->
+<div *ngIf="!loading && employe" class="container-fluid py-2">
+
+  <!-- Barre d'actions -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <button class="btn btn-outline-secondary btn-sm" (click)="retourListe()">
+      <i class="fas fa-arrow-left me-1"></i> Retour
+    </button>
+    <div class="d-flex gap-2">
+      <button class="btn btn-warning btn-sm" (click)="modifier()">
+        <i class="fas fa-edit me-1"></i> Modifier
+      </button>
+      <button class="btn btn-danger btn-sm" (click)="demanderSuppression()">
+        <i class="fas fa-trash me-1"></i> Supprimer
+      </button>
+    </div>
+  </div>
+
+  <!-- Carte profil -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex align-items-center gap-4">
+        <!-- Avatar initiales -->
+        <div
+          class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0"
+          style="width: 72px; height: 72px; font-size: 26px; font-weight: 700;"
+        >
+          {{ employe.prenom.charAt(0) | uppercase }}{{ employe.nom.charAt(0) | uppercase }}
+        </div>
+
+        <div>
+          <h4 class="mb-1 fw-bold">{{ employe.prenom }} {{ employe.nom }}</h4>
+          <div class="d-flex align-items-center gap-2 flex-wrap">
+            <span class="badge bg-secondary">{{ employe.matricule }}</span>
+            <span
+              class="badge"
+              [ngClass]="{
+                'bg-success': employe.statut === 'ACTIF',
+                'bg-danger':  employe.statut === 'INACTIF',
+                'bg-warning text-dark': employe.statut === 'SUSPENDU'
+              }"
+            >
+              {{ employe.statut }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Informations détaillées -->
+  <div class="row g-4">
+
+    <!-- Infos personnelles -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header fw-semibold">
+          <i class="fas fa-user me-2 text-primary"></i>Informations personnelles
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-5 text-muted">Email</dt>
+            <dd class="col-sm-7">
+              <a href="mailto:{{ employe.email }}">{{ employe.email || '—' }}</a>
+            </dd>
+
+            <dt class="col-sm-5 text-muted">Téléphone</dt>
+            <dd class="col-sm-7">{{ employe.telephone || '—' }}</dd>
+
+            <dt class="col-sm-5 text-muted">Adresse</dt>
+            <dd class="col-sm-7">{{ employe.adresse || '—' }}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infos professionnelles -->
+    <div class="col-md-6">
+      <div class="card shadow-sm h-100">
+        <div class="card-header fw-semibold">
+          <i class="fas fa-briefcase me-2 text-primary"></i>Informations professionnelles
+        </div>
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-5 text-muted">Date d'embauche</dt>
+            <dd class="col-sm-7">{{ employe.dateEmbauche || '—' }}</dd>
+
+            <dt class="col-sm-5 text-muted">Salaire</dt>
+            <dd class="col-sm-7">
+              <strong>{{ employe.salaire | number }} FCFA</strong>
+            </dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal confirmation suppression -->
+<div
+  *ngIf="confirmerSupp"
+  class="modal fade show d-block"
+  style="background: rgba(0,0,0,0.5);"
+  tabindex="-1"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title text-danger">
+          <i class="fas fa-exclamation-triangle me-2"></i>Confirmer la suppression
+        </h5>
+        <button class="btn-close" (click)="annulerSuppression()"></button>
+      </div>
+      <div class="modal-body">
+        <p>Voulez-vous vraiment supprimer :</p>
+        <p class="fw-bold">{{ employe?.prenom }} {{ employe?.nom }}</p>
+        <p class="text-danger small">
+          <i class="fas fa-info-circle me-1"></i>Cette action est irréversible.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="annulerSuppression()">Annuler</button>
+        <button class="btn btn-danger" (click)="delete()">
+          <i class="fas fa-trash me-1"></i>Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

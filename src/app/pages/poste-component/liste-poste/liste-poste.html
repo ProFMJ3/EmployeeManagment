@@ -1,0 +1,374 @@
+<!-- Erreur -->
+<div *ngIf="messageErreur" class="alert alert-danger alert-dismissible fade show mx-1 mt-2">
+  <i class="fas fa-exclamation-circle me-2"></i>{{ messageErreur }}
+  <button class="btn-close" (click)="messageErreur = ''"></button>
+</div>
+
+<!-- Styles encapsulés -->
+<style>
+  .postes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .poste-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    transition: box-shadow .18s ease, transform .18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .poste-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #4f6ef7 0%, #8b5cf6 100%);
+    border-radius: 14px 0 0 14px;
+  }
+
+  .poste-card:hover {
+    box-shadow: 0 8px 28px rgba(79, 110, 247, .13);
+    transform: translateY(-3px);
+  }
+
+  .poste-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #eef1ff 0%, #f3eeff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #4f6ef7;
+    flex-shrink: 0;
+  }
+
+  .poste-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: .85rem;
+  }
+
+  .poste-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1d2e;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .poste-dept {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .75rem;
+    font-weight: 500;
+    color: #4f6ef7;
+    background: #eef1ff;
+    border-radius: 20px;
+    padding: .2rem .7rem;
+    margin-top: .2rem;
+  }
+
+  .poste-desc {
+    font-size: .82rem;
+    color: #6b7280;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+  }
+
+  .poste-actions {
+    display: flex;
+    gap: .5rem;
+    padding-top: .6rem;
+    border-top: 1px solid #f3f4f6;
+    margin-top: auto;
+  }
+
+  .btn-poste {
+    flex: 1;
+    font-size: .78rem;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: .38rem .5rem;
+    border: 1.5px solid;
+    transition: all .15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    text-decoration: none;
+    cursor: pointer;
+    background: transparent;
+  }
+
+  .btn-poste-view {
+    border-color: #d1d5db;
+    color: #374151;
+  }
+  .btn-poste-view:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+    color: #111827;
+  }
+
+  .btn-poste-edit {
+    border-color: #fbbf24;
+    color: #92400e;
+  }
+  .btn-poste-edit:hover {
+    background: #fffbeb;
+    border-color: #f59e0b;
+  }
+
+  .btn-poste-delete {
+    border-color: #fca5a5;
+    color: #991b1b;
+  }
+  .btn-poste-delete:hover {
+    background: #fff1f2;
+    border-color: #ef4444;
+  }
+
+  /* Header de section */
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1a1d2e;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin: 0;
+  }
+
+  .section-title .count-pill {
+    background: #eef1ff;
+    color: #4f6ef7;
+    font-size: .72rem;
+    font-weight: 600;
+    border-radius: 20px;
+    padding: .15rem .65rem;
+  }
+
+  /* Barre de recherche -->
+  .search-bar {
+    position: relative;
+    max-width: 260px;
+  }
+
+  .search-bar input {
+    border-radius: 10px;
+    border: 1.5px solid #e5e7eb;
+    padding: .42rem .9rem .42rem 2.2rem;
+    font-size: .83rem;
+    width: 100%;
+    outline: none;
+    transition: border-color .15s;
+  }
+
+  .search-bar input:focus {
+    border-color: #4f6ef7;
+  }
+
+  .search-bar .search-icon {
+    position: absolute;
+    left: .7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    font-size: .8rem;
+  }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #9ca3af;
+  }
+
+  .empty-state .empty-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 20px;
+    background: #f3f4f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 1rem;
+    color: #d1d5db;
+  }
+
+  /* Spinner */
+  .loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4rem 2rem;
+    gap: 1rem;
+    color: #6b7280;
+    font-size: .88rem;
+  }
+
+  /* N° badge */
+  .index-badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: .7rem;
+    color: #d1d5db;
+    font-weight: 500;
+  }
+</style>
+
+<!-- Loading -->
+<div *ngIf="loading" class="loading-state">
+  <div class="spinner-border text-primary" style="width:2rem;height:2rem;" role="status"></div>
+  <span>Chargement des postes...</span>
+</div>
+
+<!-- Contenu -->
+<div *ngIf="!loading">
+
+  <!-- En-tête section -->
+  <div class="section-header">
+    <h2 class="section-title">
+      <i class="fas fa-briefcase" style="color:#4f6ef7;font-size:.95rem;"></i>
+      Postes
+      <span class="count-pill">{{ postesFiltres.length }}</span>
+    </h2>
+
+    <!-- Recherche -->
+    <div class="search-bar">
+      <i class="fas fa-search search-icon"></i>
+      <input
+        type="text"
+        placeholder="Rechercher un poste..."
+        [(ngModel)]="recherche"
+        name="recherche"
+      />
+    </div>
+  </div>
+
+  <!-- Grille de cards -->
+  <div *ngIf="postesFiltres.length > 0" class="postes-grid">
+    <div
+      *ngFor="let poste of postesFiltres; let i = index"
+      class="poste-card"
+    >
+      <!-- Numéro -->
+      <span class="index-badge">#{{ i + 1 }}</span>
+
+      <!-- En-tête card -->
+      <div class="poste-card-header">
+        <div class="poste-icon">
+          <i class="fas fa-user-tie"></i>
+        </div>
+        <div>
+          <p class="poste-title">{{ poste.libelle }}</p>
+          <span class="poste-dept">
+            <i class="fas fa-building" style="font-size:.65rem;"></i>
+            {{ poste.departement.nom || 'Sans département' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <p class="poste-desc">
+        {{ poste.description || 'Aucune description renseignée.' }}
+      </p>
+
+      <!-- Actions -->
+      <div class="poste-actions">
+        <a
+          class="btn-poste btn-poste-view"
+          [routerLink]="['/poste', poste.id]"
+          title="Voir le détail"
+        >
+          <i class="fas fa-eye" style="font-size:.75rem;"></i> Voir
+        </a>
+        <a
+          class="btn-poste btn-poste-edit"
+          [routerLink]="['/form-poste/edit', poste.id]"
+          title="Modifier"
+        >
+          <i class="fas fa-edit" style="font-size:.75rem;"></i> Modifier
+        </a>
+        <button
+          class="btn-poste btn-poste-delete"
+          title="Supprimer"
+          (click)="confirmerSuppression(poste)"
+        >
+          <i class="fas fa-trash" style="font-size:.75rem;"></i> Suppr.
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- État vide -->
+  <div *ngIf="postesFiltres.length === 0" class="empty-state">
+    <div class="empty-icon">
+      <i class="fas fa-briefcase"></i>
+    </div>
+    <p style="font-size:.95rem;font-weight:600;color:#374151;margin-bottom:.3rem;">
+      {{ recherche ? 'Aucun résultat pour "' + recherche + '"' : 'Aucun poste trouvé' }}
+    </p>
+    <small>{{ recherche ? 'Essayez un autre mot-clé.' : 'Commencez par créer un poste.' }}</small>
+  </div>
+
+</div>
+
+<!-- Modal suppression -->
+<div *ngIf="posteASupprimer" class="modal fade show d-block" style="background:rgba(0,0,0,0.45);" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:420px;">
+    <div class="modal-content" style="border-radius:16px;border:none;box-shadow:0 20px 60px rgba(0,0,0,.15);">
+      <div class="modal-body p-4 text-center">
+        <div style="width:52px;height:52px;border-radius:14px;background:#fff1f2;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:22px;color:#ef4444;">
+          <i class="fas fa-trash"></i>
+        </div>
+        <h5 style="font-weight:700;color:#1a1d2e;margin-bottom:.4rem;">Supprimer ce poste ?</h5>
+        <p style="font-size:.88rem;color:#6b7280;margin-bottom:1.5rem;">
+          Le poste <strong style="color:#1a1d2e;">{{ posteASupprimer.libelle }}</strong>
+          sera définitivement supprimé. Cette action est irréversible.
+        </p>
+        <div class="d-flex gap-2">
+          <button
+            class="btn btn-light fw-semibold flex-fill"
+            style="border-radius:10px;"
+            (click)="annulerSuppression()"
+          >
+            Annuler
+          </button>
+          <button
+            class="btn btn-danger fw-semibold flex-fill"
+            style="border-radius:10px;"
+            (click)="supprimerPoste()"
+          >
+            Supprimer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

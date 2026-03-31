@@ -1,0 +1,64 @@
+<form (ngSubmit)="ajouterDepartement()">
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Formulaire d'ajout d'un Département</div>
+      </div>
+      <div class="card-body">
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="form-group">
+              <label for="nom">Nom</label>
+              <input
+                type="text"
+                class="form-control"
+                id="nom"
+                placeholder="Enter Nom"
+                name="nom"
+                [(ngModel)] = "departement.nom"
+                required="true"
+              />
+            </div>
+
+
+          </div>
+
+          <div class="col-md-6">
+            <div class="form-group p-0">
+            <label
+              for="description"
+              class="form-label"
+
+            >Description</label
+            >
+
+              <textarea
+                type="text"
+                class="form-control input-full"
+                id="description"
+                placeholder="Enter description"
+                name="description"
+                [(ngModel)] = "departement.description"
+                required="true"
+              > </textarea>
+            </div>
+
+          </div>
+
+
+        </div>
+      </div>
+
+      <div class="card-action  text-center">
+        <button type="submit" class="btn btn-primary">Soumettre</button>
+        
+      </div>
+
+
+    </div>
+  </div>
+</div>
+</form>

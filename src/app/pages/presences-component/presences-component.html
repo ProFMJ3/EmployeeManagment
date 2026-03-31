@@ -1,0 +1,27 @@
+<div class="container-fluid py-3">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h3 class="fw-bold mb-0">
+        <i class="fas fa-clock me-2 text-primary"></i>Gestion des Présences
+      </h3>
+      <small class="text-muted">Suivi des présences des employés</small>
+    </div>
+    <button *ngIf="!showForm" class="btn btn-primary" (click)="afficherAjout()">
+      <i class="fas fa-plus me-1"></i> Nouvelle Présence
+    </button>
+    <button *ngIf="showForm" class="btn btn-outline-secondary" (click)="afficherListe()">
+      <i class="fas fa-arrow-left me-1"></i> Retour à la liste
+    </button>
+  </div>
+
+  <div *ngIf="showForm">
+    <app-form-presences
+      (presenceAjoutee)="onPresenceAjoutee($event)"
+      (presenceModifiee)="onPresenceModifiee($event)"
+    ></app-form-presences>
+  </div>
+
+  <div *ngIf="!showForm">
+    <app-liste-presences [presences]="presences"></app-liste-presences>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+<!-- Sidebar -->
+<div class="sidebar" data-background-color="dark">
+  <div class="sidebar-logo">
+    <!-- Logo Header -->
+    <div class="logo-header gap-2" data-background-color="dark">
+      <a routerLink="/" class="logo">
+        <img
+          src="/assets/img/logo.png"
+          alt="navbar brand"
+          class="navbar-brand"
+          height="20"
+        />
+
+      </a>
+      <p class="text-white" >Gestion Personnel</p>
+      <button class="topbar-toggler more">
+        <i class="gg-more-vertical-alt"></i>
+      </button>
+    </div>
+    <!-- End Logo Header -->
+  </div>
+  <div class="sidebar-wrapper scrollbar scrollbar-inner">
+    <div class="sidebar-content">
+      <ul class="nav nav-secondary">
+        <li class="nav-item ">
+          <a
+            data-bs-toggle="collapse"
+            routerLink="/" routerLinkActive="active"
+
+            aria-expanded="false"
+          >
+            <fa-icon [icon]="faHome"></fa-icon>
+            <p> Dashboard</p>
+
+          </a>
+
+        </li>
+        <li class="nav-section">
+                <span class="sidebar-mini-icon">
+                  <fa-icon [icon]="faHome"></fa-icon>
+                </span>
+          <h4 class="text-section">Menu</h4>
+        </li>
+        <li class="nav-item">
+          <a  role="button" routerLink="/departement" routerLinkActive="active" >
+            <fa-icon [icon]="faBuilding" > </fa-icon>
+            <p> Gestion Départements</p>
+            
+          </a>
+          
+        </li>
+
+       
+         <li class="nav-item">
+          <a role="button" routerLink="/liste-employe" routerLinkActive="active"  >
+            <fa-icon [icon]="faUsers"></fa-icon>
+            <p> Gestion Employes</p>
+           
+          </a>
+         
+        </li>
+       
+        
+        <li class="nav-item">
+          <a routerLink="/poste" role="button" routerLinkActive="active" >
+            <fa-icon [icon]="faBriefcase" > </fa-icon>
+            <p> Gestion Postes</p>
+            
+          </a>
+         
+        </li>
+        
+        
+        
+        <li class="nav-item">
+          <a role="button" routerLink="/contrat"  routerLinkActive="active" >
+            <fa-icon [icon]="faFileContract"></fa-icon>
+            <p>Gestion Contrats</p>
+            
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a role="button" routerLink="/salaire" routerLinkActive="active"  >
+            <fa-icon [icon]="faMoney"></fa-icon>
+            <p> Gestion Salaire</p>
+           
+          </a>
+         
+        </li>
+
+        <li class="nav-item">
+          <a role="button" routerLink="/presence" role="button" routerLinkActive="active">
+              
+            <fa-icon [icon]="faClock" ></fa-icon>
+            <p>Gestion Présences</p>
+            
+          </a>
+        </li>
+        <li class="nav-item">
+          <a routerLink="/conge"  routerLinkActive="active" role="button">
+            <fa-icon [icon]="faCalendarDays" ></fa-icon>
+            <p>Gestion Congés</p>
+            <span class="badge badge-primary">0</span> 
+          </a>
+        </li>
+
+
+
+
+
+      </ul>
+    </div>
+  </div>
+</div>
+<!-- End Sidebar -->
